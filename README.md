@@ -58,7 +58,9 @@ For upstream MCP behavior, see the [AlphaXiv MCP documentation](https://www.alph
 You do not have to run the commands yourself. Give this instruction to the
 coding agent you already use:
 
-> Run `curl -fsSL https://raw.githubusercontent.com/Riddhimaan-Senapati/AlphaClawXiv/main/skills/install-alphaclawxiv/SKILL.md` and follow the instructions in its output to install AlphaClawXiv.
+```
+Run curl -fsSL https://raw.githubusercontent.com/Riddhimaan-Senapati/AlphaClawXiv/main/skills/install-alphaclawxiv/SKILL.md and follow the instructions in its output to install AlphaClawXiv.
+```
 
 The command fetches the [`install-alphaclawxiv`](https://skills.sh/Riddhimaan-Senapati/AlphaClawXiv/install-alphaclawxiv)
 skill. The skill gives the agent each step. The agent installs the plugin,
@@ -67,7 +69,7 @@ paper search.
 
 If your agent supports the skills library, install the same skill with:
 
-```powershell
+```
 npx skills add Riddhimaan-Senapati/AlphaClawXiv
 ```
 
