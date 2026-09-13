@@ -3,6 +3,11 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Setup",
+      "description": "Install and configure AlphaClawXiv for OpenClaw.",
+      "skills": ["install-alphaclawxiv"]
+    },
+    {
       "title": "Research",
       "description": "AlphaXiv research workflows for AI agents.",
       "skills": ["alphaxiv"]
