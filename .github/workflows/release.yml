@@ -17,6 +17,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -44,13 +49,13 @@ jobs:
           echo "SOURCE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
         working-directory: ./plugins/alphaclawxiv
 
       - name: Build package and typecheck
         run: |
-          npm run build
-          npm run typecheck
+          bun run build
+          bun run typecheck
         working-directory: ./plugins/alphaclawxiv
 
       - name: Validate built runtime syntax
@@ -76,7 +81,7 @@ jobs:
       - name: Dry-run ClawHub ClawPack publish
         shell: bash
         run: |
-          npx -y clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
+          bunx clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
             --family code-plugin \
             --version "$PACKAGE_VERSION" \
             --changelog "Release $PACKAGE_VERSION" \
@@ -96,8 +101,8 @@ jobs:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
           CHANGELOG: ${{ github.event.release.body || github.event.release.name || github.event.release.tag_name }}
         run: |
-          npx -y clawhub@0.17.0 login --token "$CLAWHUB_TOKEN" --no-browser
-          npx -y clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
+          bunx clawhub@0.17.0 login --token "$CLAWHUB_TOKEN" --no-browser
+          bunx clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
             --family code-plugin \
             --version "$PACKAGE_VERSION" \
             --changelog "$CHANGELOG" \

@@ -70,7 +70,7 @@ paper search.
 If your agent supports the skills library, install the same skill with:
 
 ```
-npx skills add Riddhimaan-Senapati/AlphaClawXiv
+bunx skills add Riddhimaan-Senapati/AlphaClawXiv
 ```
 
 ## Install
@@ -99,8 +99,8 @@ it:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm install
-npm run build
+bun install
+bun run build
 openclaw plugins install ./plugins/alphaclawxiv --force
 ```
 
@@ -131,8 +131,8 @@ Use a local checkout only when developing or testing unpublished changes:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm install
-npm run build
+bun install
+bun run build
 openclaw plugins install ./plugins/alphaclawxiv --force
 ```
 

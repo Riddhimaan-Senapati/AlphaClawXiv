@@ -92,7 +92,7 @@ calls happen only after a user command or OpenClaw tool invocation.
 ## Build
 
 `tsc` compiles `src/` to `dist/`; `dist/commands/` holds the oclif commands.
-`npm run build` runs the compiler, `npm run typecheck` runs it without emit, and
+`bun run build` runs the compiler, `bun run typecheck` runs it without emit, and
 `prepack` runs the build so `npm pack` ships a fresh `dist/`. `dist/` is
 gitignored and produced locally and in CI; never commit it.
 
@@ -132,5 +132,5 @@ When adding a new AlphaXiv capability:
   a terminal.
 - Update `skills/alphaxiv/SKILL.md` so agents know when to use it.
 - Update README examples if the feature is user-facing.
-- Run `npm run build`, `npm run typecheck`, and `node --check` on built files.
+- Run `bun run build`, `bun run typecheck`, and `node --check` on built files.
 - Run at least one authenticated OpenClaw smoke test.

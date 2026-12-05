@@ -39,9 +39,9 @@ Install dependencies and build:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm ci
-npm run build
-npm run typecheck
+bun install --frozen-lockfile
+bun run build
+bun run typecheck
 Get-ChildItem -Path dist -Recurse -Include *.js | ForEach-Object { node --check $_.FullName }
 cd ../..
 ```
@@ -84,7 +84,7 @@ $commit = git rev-parse HEAD
   --json `
   --ignore-scripts `
   --pack-destination C:\tmp
-npx -y clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
+bunx clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
   --family code-plugin `
   --version $version `
   --changelog "Release $version" `
@@ -134,7 +134,7 @@ $commit = git rev-parse HEAD
   --json `
   --ignore-scripts `
   --pack-destination C:\tmp
-npx -y clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
+bunx clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
   --family code-plugin `
   --version $version `
   --changelog "Release $version" `

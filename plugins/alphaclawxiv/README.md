@@ -54,8 +54,8 @@ For local development from this repository:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm install
-npm run build
+bun install
+bun run build
 openclaw plugins install ./plugins/alphaclawxiv --force
 ```
 
