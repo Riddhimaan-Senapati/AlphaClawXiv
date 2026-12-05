@@ -49,14 +49,14 @@ publisher configuration instead. Until then, `NPM_TOKEN` is the portable path.
 
 ## ClawHub publishing
 
-The workflow installs dependencies with `npm ci`, builds and typechecks with
-`npm run build` / `npm run typecheck`, then builds a ClawPack by running
+The workflow installs dependencies with `bun install --frozen-lockfile`, builds and typechecks with
+`bun run build` / `bun run typecheck`, then builds a ClawPack by running
 `npm pack --json --ignore-scripts` over the built `dist/`. It dry-runs the
 ClawHub publish, then logs in to ClawHub with `CLAWHUB_TOKEN` and publishes that
 `.tgz` artifact with source metadata:
 
 ```bash
-npx -y clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
+bunx clawhub@0.17.0 package publish "$CLAWPACK_PATH" \
   --family code-plugin \
   --version "$PACKAGE_VERSION" \
   --changelog "$CHANGELOG" \
@@ -79,7 +79,7 @@ Before publishing a GitHub Release:
 - Update `plugins/alphaclawxiv/package.json`.
 - Update `plugins/alphaclawxiv/openclaw.plugin.json`.
 - Confirm both versions match.
-- Run `npm ci`, `npm run build`, and `npm run typecheck` from `plugins/alphaclawxiv`.
+- Run `bun install --frozen-lockfile`, `bun run build`, and `bun run typecheck` from `plugins/alphaclawxiv`.
 - Run `npm pack --dry-run` from `plugins/alphaclawxiv`.
 - Run a ClawHub ClawPack dry run with `clawhub@0.17.0`.
 - Confirm README examples and docs match the new behavior.

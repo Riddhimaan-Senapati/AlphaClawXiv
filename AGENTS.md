@@ -329,9 +329,9 @@ To release a new version end to end (npm + ClawHub), from the repository root:
 
 # 2. Verify the build and package
 cd plugins/alphaclawxiv
-npm ci
-npm run build
-npm run typecheck
+bun install --frozen-lockfile
+bun run build
+bun run typecheck
 Get-ChildItem -Path dist -Recurse -Include *.js | ForEach-Object { node --check $_.FullName }
 cd ../..
 npm pack ./plugins/alphaclawxiv --json --ignore-scripts --pack-destination C:\tmp
@@ -347,7 +347,7 @@ cd ../..
 #    to a fully local manual publish.
 $version = node -p "require('./plugins/alphaclawxiv/package.json').version"
 $commit = git rev-parse HEAD
-npx -y clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
+bunx clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
   --family code-plugin `
   --version $version `
   --changelog "Release $version" `
@@ -360,11 +360,11 @@ npx -y clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
 # 5. Commit, tag, push, and create a GitHub Release; the workflow publishes
 #    npm and ClawHub. Then confirm:
 npm view alphaclawxiv version dist-tags.latest
-npx -y clawhub@0.17.0 package inspect alphaclawxiv --versions --limit 5
+bunx clawhub@0.17.0 package inspect alphaclawxiv --versions --limit 5
 ```
 
-The release workflow (`.github/workflows/release.yml`) runs `npm ci`, `npm run
-build`, `npm run typecheck`, validates the built `dist/`, builds the ClawPack
+The release workflow (`.github/workflows/release.yml`) runs `bun install --frozen-lockfile`, `bun run
+build`, `bun run typecheck`, validates the built `dist/`, builds the ClawPack
 `.tgz`, dry-runs the ClawHub publish, then publishes to npm and ClawHub.
 
 The OpenClaw package metadata currently uses:
@@ -386,9 +386,9 @@ Before release:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm ci
-npm run build
-npm run typecheck
+bun install --frozen-lockfile
+bun run build
+bun run typecheck
 Get-ChildItem -Path dist -Recurse -Include *.js | ForEach-Object { node --check $_.FullName }
 cd ../..
 ```
@@ -442,7 +442,7 @@ $commit = git rev-parse HEAD
   --json `
   --ignore-scripts `
   --pack-destination C:\tmp
-npx -y clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
+bunx clawhub@0.17.0 package publish "C:\tmp\alphaclawxiv-$version.tgz" `
   --family code-plugin `
   --version $version `
   --changelog "Release $version" `
@@ -457,7 +457,7 @@ After release:
 
 ```powershell
 npm view alphaclawxiv version dist-tags.latest
-npx -y clawhub@0.17.0 package inspect alphaclawxiv --versions --limit 5
+bunx clawhub@0.17.0 package inspect alphaclawxiv --versions --limit 5
 ```
 
 ## Windows-specific pitfalls
@@ -535,7 +535,7 @@ Do not:
 - Rename package identifiers from `alphaclawxiv` to `AlphaClawXiv`.
 - Commit `dist/` or `node_modules/`; they are generated or installed artifacts.
 - Remove the TypeScript build step or revert `dist/` to checked-in source; the
-  release workflow and `prepack` assume `npm run build` produces `dist/`.
+  release workflow and `prepack` assume `bun run build` produces `dist/`.
 - Reintroduce a single-file `dist/index.js` runtime; keep the module split
   (config, storage, mcp, oauth, pdf, actions, tool-definitions, commands).
 - Add a runtime `openclaw` import; type the plugin against `src/sdk-types.ts`.

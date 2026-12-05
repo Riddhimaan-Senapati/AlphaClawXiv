@@ -24,8 +24,8 @@ Install from a local checkout:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm ci
-npm run build
+bun install
+bun run build
 cd ../..
 openclaw plugins install ./plugins/alphaclawxiv --force
 openclaw alphaclawxiv auth login
@@ -36,9 +36,9 @@ Run a smoke test:
 
 ```powershell
 cd plugins/alphaclawxiv
-npm ci
-npm run build
-npm run typecheck
+bun install
+bun run build
+bun run typecheck
 node bin/run.js auth status
 cd ../..
 openclaw alphaclawxiv paper search "retrieval augmented generation"
@@ -59,7 +59,7 @@ openclaw gateway health
 
 Before opening a PR:
 
-- Run `npm ci`, `npm run build`, and `npm run typecheck` from `plugins/alphaclawxiv`.
+- Run `bun install --frozen-lockfile`, `bun run build`, and `bun run typecheck` from `plugins/alphaclawxiv`.
 - Run `node --check` on every built `dist/**/*.js` file.
 - Run at least one AlphaXiv command against a real authenticated session.
 - Run `openclaw gateway status` and `openclaw gateway health`.
